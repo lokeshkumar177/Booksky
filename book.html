@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booksky</title>
+</head>
+<body>
+    
+</body>
+</html>
+<body>
+    
+</body>
+</html>
+<body>
+   
+    <div class="header">
+        <h1>booksky</h1>
+    </div>
+    <div class="side">
+    <div class="content">
+        <h1>author</h1>
+        <h3>book name</h3>
+        <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Sequi odio illo saepe nobis doloribus voluptates, aspernatur consequatur reprehenderit atque doloremque.</p>
+        <button onclick="dlt(event)">delete</button>
+        
+    </div>
+    
+    </div>
+    <div class="btn">
+        <button id="clicks">+</button>
+    </div>
+    
+    
+    <div class="btn1" id="open">
+       <div class="inputs">
+        <input type="text" placeholder="Book Name" id="inp1"><br>
+        <input type="text" placeholder="Authour Name" id="inp2"><br>
+        <div class="dis">
+        <input type="text" placeholder="Descrption" id="inp3"><br>
+        </div>
+        <button id="add">Add</button>
+        <button id="back">Back</button>
+       </div>
+
+    </div>
+    
+</body>
+</html>
+
+<style>
+    *{
+        margin: 0;
+        padding: 0;
+    }
+    .header{
+        color: white;
+        background-color: palevioletred;
+       padding: 20px 20px;
+    }
+    .header h1{
+        font-size: 40px;
+        font-weight: bold;
+    }
+    .btn button{
+        font-size: 60px;
+        border-radius: 100%;
+        padding-left: 20px;
+        padding-right: 20px;
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        background-color: palevioletred;
+        color: white;
+        border: none;
+        
+    }
+    .btn button:hover{
+        background-color: rgb(233, 24, 94);
+        transform: scale(1.1);
+    }
+    
+    .btn1{
+        background-color: rgb(245, 33, 104);
+        width: fit-content;
+        position: absolute;
+        top: 6%;
+        left: 30%;
+        
+        display: none;
+        border-radius: 30px;
+        padding: 20px;
+    }
+    .inputs input{
+        border: none;
+        border-bottom: 2px solid black;
+        font-size: 30px;
+        background: none;
+        margin: 20px;
+    }
+    .dis input{
+        border:1px solid black;
+        padding-bottom: 40px;
+        
+    }
+    .inputs button{
+        background-color: white;
+        border: none;
+        padding: 10px 20px;
+        margin: 10px;
+        font-size: 16px;
+        cursor: pointer;
+        background-color: rgb(233, 46, 108);
+        color: white;
+        border-radius: 20px;
+        margin-bottom: 30px;
+    }
+    .content{
+        width: 300px;
+        padding: 15px;
+        background-color: pink;
+        margin: 13px;
+        border-radius: 30px;
+        box-shadow: 13px 15px 40px rgb(233, 46, 108);
+        display: inline-block;
+        vertical-align: top;
+    }
+    
+    .content h1{
+        margin: 5px;
+    }
+    .content h3{
+        margin: 2px;
+    }
+    .content p{
+        margin: 3px;
+    }
+    .content button{
+        margin: 3px;
+        margin-top: 10px;
+        font-size: 1rem;
+        padding: 4px 6px;
+        border: none;
+        border-radius: 10px;
+        background-color: orchid;
+        cursor: pointer;
+    }
+    .content button:hover{
+        transform: scale(1.1);
+    }
+    .inputs input::placeholder{
+        color: black;
+    }
+    @media (max-width:680px) {
+        .btn1 {
+             position: absolute;
+            left: 0;
+        }
+        .content {
+            width: 80%;
+            margin-left: 5%;
+        }
+    }
+
+</style>
+
+
+<script>
+    var clicks = document.getElementById("clicks")
+    var open = document.getElementById("open")
+    var back = document.getElementById("back")
+    var main = document.querySelector(".main")
+    var add = document.getElementById("add")
+    var side = document.querySelector(".side")
+    var content = document.querySelector(".content")
+    clicks.addEventListener("click",function(){
+        open.style.display = "block"
+        main.style.opacity = "0.2"
+       main.style.transition = "0.5s"
+      
+    })
+    back.addEventListener("click",function(){
+        open.style.display = "none"
+        main.style.opacity = "1"
+    })
+    add.addEventListener("click",function(){
+        var div = document.createElement("div")
+        div.setAttribute("class","content")
+        div.innerHTML=`<h1>${inp1.value}</h1><h3>${inp2.value}</h3>
+        <p>${inp3.value}</p>
+        <button onclick="dlt(event)">delete</button>`
+        open.style.display = "none"
+        side.append(div)
+        
+    })
+   function dlt(event){
+    event.target.parentElement.remove()
+   }
+    
+</script>
